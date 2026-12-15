@@ -1,0 +1,72 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Mock ATS</title></head>
+<body>
+<h1>Senior Tester</h1>
+<form id="f" novalidate>
+  <h2>Contact</h2>
+  <label for="n">Full Name</label><input id="n" name="name" required>
+  <label for="e">Email</label><input id="e" name="email" type="email" required>
+  <label for="p">Phone</label><input id="p" name="phone" required>
+  <label for="r">Resume</label><input id="r" name="resume" type="file" required>
+  <label for="cl">Cover Letter</label><textarea id="cl" name="cover_letter"></textarea>
+
+  <h2>Work History</h2>
+  <div id="work"></div>
+  <button type="button" id="addWork">Add Position</button>
+
+  <h2>Education</h2>
+  <div id="edu">
+    <div class="block">
+      <label>School <input name="school" required></label>
+      <label>Degree <input name="degree" required></label>
+      <label>Start Date <input name="estart" type="month"></label>
+      <label>End Date <input name="eend" type="month"></label>
+    </div>
+  </div>
+  <button type="button" id="addEdu">Add another education</button>
+
+  <h2>Questions</h2>
+  <label for="cur">Desired Salary Currency</label>
+  <select id="cur" name="currency" required>
+    <option value="">Select...</option><option value="usd">USD</option><option value="pkr">PKR</option><option value="eur">EUR</option>
+  </select>
+  <label for="src">How did you hear about us?</label>
+  <select id="src" name="source" required>
+    <option value="">Select...</option><option value="ref">Referral</option><option value="jb">Job board</option><option value="o">Other</option>
+  </select>
+  <fieldset>
+    <legend>Are you legally authorized to work in this country?</legend>
+    <label><input type="radio" name="auth" value="yes" required> Yes</label>
+    <label><input type="radio" name="auth" value="no" required> No</label>
+  </fieldset>
+  <label><input type="checkbox" name="privacy" required> I agree to the privacy policy</label>
+  <button type="submit">Submit Application</button>
+</form>
+<div id="msg"></div>
+<script>
+  document.getElementById('addWork').onclick = () => {
+    const d = document.createElement('div'); d.className = 'block';
+    d.innerHTML = `<label>Company <input name="company" required></label>
+      <label>Job Title <input name="jtitle" required></label>
+      <label>Start Date <input name="wstart" type="month"></label>
+      <label>End Date <input name="wend" type="month"></label>
+      <label><input type="checkbox" name="current"> I currently work here</label>`;
+    document.getElementById('work').append(d);
+  };
+  document.getElementById('addEdu').onclick = () => {
+    const d = document.createElement('div'); d.className = 'block';
+    d.innerHTML = `<label>School <input name="school" required></label>
+      <label>Degree <input name="degree" required></label>
+      <label>Start Date <input name="estart" type="month"></label>
+      <label>End Date <input name="eend" type="month"></label>`;
+    document.getElementById('edu').append(d);
+  };
+  document.getElementById('f').addEventListener('submit', (ev) => {
+    ev.preventDefault();
+    const f = ev.target;
+    if (!f.checkValidity()) { f.reportValidity(); return; }
+    if (!document.getElementById('work').children.length) { return; }
+    document.getElementById('msg').textContent = 'Thank you for applying! We have received your application.';
+  });
+</script>
+</body></html>

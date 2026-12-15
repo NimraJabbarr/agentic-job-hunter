@@ -1,0 +1,16 @@
+Ali Example
+(Sample CV - fictional person)
+ali@example.com
+
+Education
+BS Computer Science, 6th semester, Lahore
+
+Skills
+Python, JavaScript, HTML, CSS, React, FastAPI, SQL, PostgreSQL, Git, GitHub, REST API, Communication
+
+Projects
+Library Management System: built a REST API with FastAPI and PostgreSQL for books and members.
+Weather Dashboard: React and JavaScript app that shows forecasts from a public API.
+
+Interests
+Web development and AI agents. Looking for an internship.

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agentic AI Job Hunter</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="dot"></span> Agentic Job Hunter</div>
+  <div id="health" class="health" aria-live="polite"></div>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>CV do. Baqi kaam <em>4 agents</em> karenge.</h1>
+    <p>Live jobs dhoondna, CV se match karna, har job ka cover letter likhna aur sab save karna.</p>
+  </section>
+
+  <p id="banner" class="banner" hidden></p>
+
+  <section class="panel form-grid">
+    <div>
+      <h2>1. CV upload karein</h2>
+      <label id="drop" class="drop">
+        <input id="file" type="file" accept=".pdf,.docx,.txt">
+        <strong id="dropTitle">PDF / DOCX / TXT yahan choren</strong>
+        <span id="dropHint">ya click karein (max 4 MB)</span>
+      </label>
+      <div id="profile" class="profile" hidden></div>
+    </div>
+    <form id="huntForm">
+      <h2>2. Batayein kya chahiye</h2>
+      <textarea id="message" rows="3" maxlength="500" required>Mujhe Lahore me Internship chahiye</textarea>
+      <div class="chips">
+        <button type="button" class="chip">Mujhe Lahore me Internship chahiye</button>
+        <button type="button" class="chip">Remote Python developer job</button>
+        <button type="button" class="chip">Karachi me frontend internship</button>
+      </div>
+      <button id="huntBtn" class="primary" disabled>Pehle CV upload karein</button>
+    </form>
+  </section>
+
+  <section class="agents" aria-label="Agent progress">
+    <article class="agent" data-agent="searcher"><b>01</b><h3>Searcher</h3><p>Live sources se jobs</p><span class="state">Idle</span></article>
+    <article class="agent" data-agent="matcher"><b>02</b><h3>Matcher</h3><p>RAG + CV scoring</p><span class="state">Idle</span></article>
+    <article class="agent" data-agent="writer"><b>03</b><h3>Writer</h3><p>Cover letters</p><span class="state">Idle</span></article>
+    <article class="agent" data-agent="manager"><b>04</b><h3>Manager</h3><p>Database + list</p><span class="state">Idle</span></article>
+  </section>
+  <ol id="log" class="log" aria-live="polite" hidden></ol>
+
+  <section>
+    <div class="list-head">
+      <h2>Aap ki jobs <small id="count"></small></h2>
+      <div class="tools">
+        <select id="filter" aria-label="Status filter">
+          <option value="">Sab status</option><option>saved</option><option>applied</option>
+          <option>interview</option><option>offer</option><option>rejected</option>
+          <option>failed_verification</option><option>failed</option>
+        </select>
+        <button id="exportBtn" class="ghost">CSV download</button>
+        <button id="clearBtn" class="ghost danger">Mera data delete</button>
+      </div>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Apply mode filter">
+      <button type="button" id="tabEasy" class="tab active" role="tab" aria-selected="true">⚡ Easy Apply (1-Click) <span id="easyCount" class="tab-count"></span></button>
+      <button type="button" id="tabManual" class="tab" role="tab" aria-selected="false">🌐 Manual Apply <span id="manualCount" class="tab-count"></span></button>
+    </div>
+    <div id="notes"></div>
+    <div id="jobs" class="jobs"></div>
+  </section>
+</main>
+
+<button id="chatToggle" class="chat-toggle" aria-expanded="false">Career Chat</button>
+<aside id="chat" class="chat" hidden>
+  <header><strong>Career Assistant (RAG)</strong><button id="chatClose" aria-label="Close chat">✕</button></header>
+  <div id="chatLog" class="chat-log" aria-live="polite">
+    <div class="msg bot">Salam! Apni CV ya saved jobs ke bare mein poochein. Masalan: "Meri best job konsi hai?" ya "Mujhe kya seekhna chahiye?"</div>
+  </div>
+  <form id="chatForm"><input id="chatInput" maxlength="1000" placeholder="Sawal likhein..." autocomplete="off" required><button class="primary">Bhejein</button></form>
+</aside>
+
+<dialog id="letterDialog">
+  <h3 id="letterTitle"></h3>
+  <p id="letterNote" class="muted"></p>
+  <textarea id="letterText" rows="16"></textarea>
+  <input id="letterAsk" maxlength="300" placeholder="Optional: 'thora short karo', 'projects highlight karo'">
+  <div class="dialog-actions">
+    <button id="letterCopy" class="primary">Copy</button>
+    <button id="letterRedo" class="ghost">AI se dobara likhwayein</button>
+    <button id="letterClose" class="ghost">Band karein</button>
+  </div>
+</dialog>
+
+<dialog id="applyResultDialog" class="result-dialog" aria-labelledby="resultTitle">
+  <div id="resultIcon" class="result-icon" aria-hidden="true"></div>
+  <h3 id="resultTitle"></h3>
+  <p id="resultMessage" class="result-msg"></p>
+  <p id="resultJobMeta" class="muted"></p>
+  <div class="dialog-actions result-actions">
+    <a id="resultViewBtn" class="btn primary" href="#" target="_blank" rel="noopener noreferrer" hidden>View Job Site ↗</a>
+    <button id="resultOkBtn" type="button" class="primary">OK</button>
+  </div>
+</dialog>
+
+<script src="app.js?v=2"></script>
+</body>
+</html>
